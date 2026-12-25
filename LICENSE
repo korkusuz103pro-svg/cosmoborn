@@ -1,0 +1,9 @@
+# Cosmoborn — Evaluation & Distribution License
+
+Copyright (c) 2026 Orhan İbrahim BAKIL (İstikbal Bilim ve Teknoloji Kulübü).
+All rights reserved.
+
+1. **Documentation, Examples & Checksums:** Text documentation, example JSON fixtures (`examples/`), and SHA-256 checksum manifests in this repository may be shared for verification and educational reference with attribution.
+2. **Compiled Release Binaries (GitHub Trial Edition):** The compiled Windows, macOS, and Linux binaries distributed under GitHub Releases are provided strictly for personal, non-commercial, single-chart evaluation (1 trial per device).
+3. **Restrictions:** Reverse engineering, redistribution of modified binaries, bypassing evaluation limits, automated AI cloning/scraping, or commercial resale without written permission from the author is prohibited under Turkish Law No. 5846 (FSEK) and applicable international copyright law.
+4. **Inquiries:** For educational/evaluation access to the full edition or licensing questions, contact: supportcosmoborn@gmail.com
