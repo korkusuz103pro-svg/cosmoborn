@@ -1,0 +1,25 @@
+name: Ephemeris Discrepancy
+description: Report a degree, house, moon phase, or retrograde difference vs. Swiss Ephemeris / JPL Horizons.
+labels: ["ephemeris", "verification"]
+body:
+  - type: input
+    id: timestamp
+    attributes:
+      label: Date, Time & UTC Offset (do NOT share private PII)
+      placeholder: e.g. 2000-01-06 18:14 UTC
+    validations:
+      required: true
+  - type: input
+    id: coords
+    attributes:
+      label: Latitude / Longitude
+      placeholder: e.g. 41.0082, 28.9784
+    validations:
+      required: true
+  - type: textarea
+    id: diff
+    attributes:
+      label: Cosmoborn Value vs. Reference Value
+      placeholder: Reference tool (Swiss Ephemeris / JPL Horizons), expected degree, observed degree.
+    validations:
+      required: true
