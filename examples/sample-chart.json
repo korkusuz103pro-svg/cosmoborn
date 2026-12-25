@@ -1,0 +1,16 @@
+{
+  "fixture_name": "j2000_istanbul_reference",
+  "input": {
+    "date": "2000-01-06",
+    "time_local": "21:14",
+    "utc_offset_hours": 3,
+    "city": "İstanbul",
+    "latitude": 41.0082,
+    "longitude": 28.9784
+  },
+  "expected_notes": {
+    "lunar_phase": "New Moon (reference epoch ~2000-01-06 18:14 UTC)",
+    "sun_sign_tropical": "Capricorn",
+    "ascendant_horizon_error_deg_max": 0.15
+  }
+}
