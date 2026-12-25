@@ -1,0 +1,46 @@
+name: Repository Health & Integrity CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required governance & trust files
+        run: |
+          for f in README.md README.tr.md LICENSE SECURITY.md PRIVACY.md CONTRIBUTING.md CODE_OF_CONDUCT.md CHANGELOG.md docs/methodology.md docs/LIMITATIONS.md checksums/SHA256SUMS.txt; do
+            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
+          done
+          echo "All required files present."
+
+      - name: Validate JSON example fixtures
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          for p in pathlib.Path("examples").glob("*.json"):
+              json.loads(p.read_text(encoding="utf-8"))
+              print(f"Valid JSON: {p}")
+          PY
+
+      - name: Validate SHA256SUMS manifest format
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          lines = [l.strip() for l in pathlib.Path("checksums/SHA256SUMS.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+          assert len(lines) == 4, f"Expected 4 checksums, got {len(lines)}"
+          for l in lines:
+              assert re.match(r"^[0-9A-F]{64}\s{2}.+$", l), f"Invalid checksum line: {l}"
+          print(f"All {len(lines)} checksum lines valid.")
+          PY
+
+      - name: Scan for accidental secret or private URL leaks
+        run: |
+          ! grep -rnE "drive\.google\.com|drive\.usercontent\.google\.com|CSB-[A-Z0-9]{4}-" README.md README.tr.md docs/ examples/ checksums/ || { echo "Leak detected!"; exit 1; }
+          echo "Zero leaked private URLs or access codes."
