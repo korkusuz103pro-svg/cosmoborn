@@ -17,7 +17,7 @@ Bu depoda **kaynak kod paylaşılmaz**; yalnızca dokümantasyon, ekran görünt
 
 - **Etkileşimli 3B Güneş Sistemi (Orrery):** Gerçek J2000 yörünge boylamlarıyla sürükle-döndür, yakınlaştırma, Satürn halkaları, Dünya–Ay sistemi ve tıklanabilir gezegen telemetri HUD’u. *(Zaman akışı Tam Sürümde açıktır.)*
 - **Hassas Doğum Açı Çarkı (`analiz.html`):** ASC/MC eksenli dairesel 12 ev çarkı, 7 klasik gök cismi, `℞` retro işaretleri, renk kodlu açı kirişleri ve `1200×1200` PNG kayıt.
-- **6 Perdeli Sinematik Harita Açılışı:** Gerçek J2000 Güneş Sistemi hizalanması, 3B yıldız sıçraması, yıldız yıldız takımyıldız çizimi ve 12 evli iris mührü.
+- **Blender 3B Gerçekçi Harita Oluşturma Animasyonu:** Blender 5.3 ile render edilen fırçalanmış pirinç 4 halkalı astrolab, parlayan Güneş, 6 prosedürel gezegen ve Cassini aralıklı Satürn halkaları üzerine gerçek doğum telemetrisi (JD/LST/burç mührü) bindirilir.
 - **Tam Ekran (Full-Bleed) & Sessiz Gözlemevi:** Yan boşluksuz uçtan uca yerleşim, tamamen sessiz çalışma ve uygulama paletiyle (Obsidyen + Pirinç) uyumlu giriş/çıkış animasyonları.
 - **Kapsamlı 30 Dil Çeviri Motoru:** `WeakMap` + `TreeWalker` ile tüm sayfalarda ve web sitesinde dinamik içerik dahil kayıpsız 30 dil (RTL dahil) çevirisi.
 - **Kişisel Gök Günlüğü (`kesfet.html#journal`):** Ay evresi mühürlü, %100 yerel not defteri (Markdown/JSON dışa aktarım).
