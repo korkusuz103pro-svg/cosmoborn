@@ -6,7 +6,7 @@ All notable changes to Cosmoborn releases are documented in this file.
 ### Added
 - **Interactive 3D Celestial Orrery:** Real-time 3D perspective Solar System synced to the birth Julian Day with drag-to-orbit, zoom, Saturn rings, Earth–Moon orbit, and clickable planet telemetry HUD. *(Time-lapse playback reserved for the Full Edition.)*
 - **Precision Natal Aspect Geometry Wheel:** Circular 12-house zodiac wheel on `analiz.html` with ASC/MC axes, anti-overlap planet markers, retrograde `℞` badges, color-coded aspect chords, hover inspector, and `1200×1200` PNG export.
-- **6-Act Cinema Map Creation Intro:** Full-screen letterboxed J2000 orbital alignment, 3D starfield warp, constellation engraving, and 12-house natal iris exit harmonized with Warm Obsidian + Brass.
+- **Blender 3D Photorealistic Map-Creation Cinema Intro:** Rendered in Blender 5.3 (AgX, EEVEE raytracing, Fog Glow compositor) to WebM/VP9 with brushed-brass armillary astrolabe, glowing Sun, procedural planets, Earth's Moon, and translucent Cassini-division Saturn rings, synced beneath a transparent live JD/LST/zodiac HUD.
 - **Full-Bleed Edge-to-Edge Layout:** Zero side margins across both the Windows app and showcase website.
 - **Full-DOM 30-Language Translation Engine:** Lossless `WeakMap` + `TreeWalker` + `MutationObserver` engine translating all 16 desktop pages and the full website (including RTL).
 - **Local Sky Journal:** Personal reflections stamped automatically with real Moon phase and illumination %, stored 100% locally with Markdown/JSON export.
