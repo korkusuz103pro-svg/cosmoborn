@@ -17,7 +17,8 @@ Bu depoda **kaynak kod paylaşılmaz**; yalnızca dokümantasyon, ekran görünt
 
 - **Etkileşimli 3B Güneş Sistemi (Orrery):** Gerçek J2000 yörünge boylamlarıyla sürükle-döndür, yakınlaştırma, Satürn halkaları, Dünya–Ay sistemi ve tıklanabilir gezegen telemetri HUD’u. *(Zaman akışı Tam Sürümde açıktır.)*
 - **Hassas Doğum Açı Çarkı (`analiz.html`):** ASC/MC eksenli dairesel 12 ev çarkı, 7 klasik gök cismi, `℞` retro işaretleri, renk kodlu açı kirişleri ve `1200×1200` PNG kayıt.
-- **13.8 sn 6 Perdeli Hibrit (Eski Yöntem + Blender 3B) Açılış:** Kubbe diyaframı + kronometre ve 600 yıldızlı hiper-ışık tüneli, doğrudan Blender 5.3 ile render edilen Satürn (Cassini/Encke) yakın uçuşuna, NASA SDO tipi kaynayan Güneş & 3B plazma yaylarına, gerçek takımyıldız gravürüne ve 12 burç pirinç mührüne bağlanır.
+- **Kozmik Pasaport (`pasaport.html` — Sıfır Fal, %100 Astrofizik):** Canlı uzay kilometre sayacı (doğduğundan beri milyarlarca km), Işık Yılı Zaman Kapsülü (45 gerçek yıldız), 10.000. gün sayacı, 6 gezegende gerçek yaş ve `1080×1920` PNG pasaport çıktısı.
+- **Saf 144 FPS 5 Perdeli Prosedürel Açılış:** Blender videosu olmadan anında açılan kubbe diyaframı, 650 yıldızlı hiper-ışık tüneli, **20 parlak takımyıldız ön planda** (Güneş arkada) ve tam parlaklıkta 12 burç mührü.
 - **Tam Ekran (Full-Bleed) & Sessiz Gözlemevi:** Yan boşluksuz uçtan uca yerleşim, tamamen sessiz çalışma ve uygulama paletiyle (Obsidyen + Pirinç) uyumlu giriş/çıkış animasyonları.
 - **Kapsamlı 30 Dil Çeviri Motoru:** `WeakMap` + `TreeWalker` ile tüm sayfalarda ve web sitesinde dinamik içerik dahil kayıpsız 30 dil (RTL dahil) çevirisi.
 - **Kişisel Gök Günlüğü (`kesfet.html#journal`):** Ay evresi mühürlü, %100 yerel not defteri (Markdown/JSON dışa aktarım).
