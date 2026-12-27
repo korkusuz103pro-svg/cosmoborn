@@ -20,8 +20,8 @@ Most sky and chart apps require an account, send birth data to third-party serve
 
 - **Interactive 3D Celestial Orrery (`harita.html`):** Real J2000 planetary longitudes rendered in 3D perspective with drag-to-orbit, zoom, glowing Sun, Saturn's rings, Earth–Moon system, and clickable planet telemetry HUD. *(Time-lapse playback is unlocked in the full edition.)*
 - **Precision 12-House Natal Aspect Wheel (`analiz.html`):** Circular zodiac wheel anchored at `ASC`/`MC` with anti-overlap planetary placement, retrograde `℞` markers, color-coded aspect chords, hover inspector, and `1200×1200` PNG export.
-- **Instant Command Palette (`Ctrl+K` / `⌘`):** Search across all 16 pages, preview all 31 cosmic transitions live, switch among 30 languages, and jump to constellations or cities.
-- **Opt-In Cosmic Soundscape:** Pure WebAudio API ambient synthesizer (muted by default, zero external audio assets) tuned harmonically to your birth sky.
+- **6-Act Cinema Map Creation Intro (`intro-animation.js`):** Full-screen letterboxed orbital opening with real J2000 Solar System alignment, 3D starfield warp, star-by-star constellation engraving, and iris seal — strictly harmonized with the Warm Obsidian + Brass palette.
+- **Full-Bleed Silent Observatory UI:** Edge-to-edge frameless layout with zero side margins, distraction-free silent operation (no audio engine), and harmonized Obsidian + Brass boot/shutdown animations.
 - **Local Sky Journal (`kesfet.html#journal`):** 100% local personal reflections automatically stamped with that day's computed Moon phase & illumination %, exportable as Markdown or JSON.
 - **5 Historical & Astronomical Traditions:** Tropical Sun sign, Lunar phase & Moon sign (ELP-2000), Ancient Chinese zodiac (Wu Xing), Ancient Turkic 12-Animal calendar (Nevruz epoch), and Classical *İlm-i Ahkâm-ı Nücûm* (28 lunar mansions).
 - **Interactive Discover Hub & 31 High-FPS Transitions:** Cursor-rub **Torch Ignition Ritual**, Mood Resonance Crystal, 30-question offline Astronomy & Calendar Quiz Arena, 30 holographic badges, and 31 zero-`shadowBlur` canvas transitions.
@@ -74,7 +74,8 @@ Get-FileHash "Cosmoborn.4.0.0-GitHub-Trial.exe" -Algorithm SHA256
 
 - [x] Offline astronomical core (JD, GMST/LST, ASC, MC, 12 houses, aspects, retrograde, transits)
 - [x] Interactive 3D Celestial Orrery & Precision Natal Aspect Wheel (`v4.0.0`)
-- [x] `Ctrl+K` Command Palette, opt-in WebAudio Soundscape & local Sky Journal (`v4.0.0`)
+- [x] Full-bleed silent UI, 6-Act Cinema map intro & Obsidian+Brass boot/shutdown (`v4.0.0`)
+- [x] Full-DOM lossless 30-language translation engine with RTL support (`v4.0.0`)
 - [x] Interactive Discover Hub (Torch Ignition Ritual, Mood Crystal, 30-question Quiz, 30 badges)
 - [x] 31 high-FPS GPU cosmic page transitions & 30 languages with full RTL support
 - [x] Windows x64 Portable single-trial release with SHA-256 checksum
