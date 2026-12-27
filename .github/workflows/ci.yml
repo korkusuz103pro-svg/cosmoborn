@@ -20,6 +20,16 @@ jobs:
           done
           echo "All required files present."
 
+      - name: Verify ZERO source code files exist in repository
+        run: |
+          FOUND=$(find . -maxdepth 4 -not -path './.git/*' \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.ts' -o -name '*.html' -o -name '*.css' -o -name 'core.pak' -o -name '*.asar' -o -name '*.exe' -o -name '*.zip' -o -name '*.tar.gz' \))
+          if [ -n "$FOUND" ]; then
+            echo "Forbidden source or binary files detected:"
+            echo "$FOUND"
+            exit 1
+          fi
+          echo "Zero source code or binary leaks confirmed."
+
       - name: Validate JSON example fixtures
         run: |
           python3 - <<'PY'
@@ -29,15 +39,14 @@ jobs:
               print(f"Valid JSON: {p}")
           PY
 
-      - name: Validate SHA256SUMS manifest format
+      - name: Validate single Windows SHA256SUMS manifest format
         run: |
           python3 - <<'PY'
           import pathlib, re
           lines = [l.strip() for l in pathlib.Path("checksums/SHA256SUMS.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
-          assert len(lines) == 4, f"Expected 4 checksums, got {len(lines)}"
-          for l in lines:
-              assert re.match(r"^[0-9A-F]{64}\s{2}.+$", l), f"Invalid checksum line: {l}"
-          print(f"All {len(lines)} checksum lines valid.")
+          assert len(lines) == 1, f"Expected exactly 1 Windows checksum, got {len(lines)}"
+          assert re.match(r"^[0-9A-F]{64}\s{2}Cosmoborn\.4\.0\.0-GitHub-Trial\.exe$", lines[0]), f"Invalid checksum line: {lines[0]}"
+          print(f"Valid Windows-only checksum: {lines[0]}")
           PY
 
       - name: Scan for accidental secret or private URL leaks
