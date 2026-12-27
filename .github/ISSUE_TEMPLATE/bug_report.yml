@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a UI bug, crash, or platform issue on Windows, macOS, or Linux.
+description: Report a UI bug, crash, or issue on Windows 10/11 (x64 Portable).
 labels: ["bug"]
 body:
   - type: dropdown
@@ -7,10 +7,8 @@ body:
     attributes:
       label: Operating System
       options:
-        - Windows 10/11 (x64)
-        - macOS (Apple Silicon arm64)
-        - macOS (Intel x64)
-        - Linux (x64)
+        - Windows 11 (x64 Portable)
+        - Windows 10 (x64 Portable)
     validations:
       required: true
   - type: textarea
