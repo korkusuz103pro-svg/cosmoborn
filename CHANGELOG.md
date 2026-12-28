@@ -2,6 +2,13 @@
 
 All notable changes to Cosmoborn releases are documented in this file.
 
+## [4.0.0] — 2026-12-28 (Spectral Observatory · Glossary, Integrated Passport & Refreshed Previews)
+### Added
+- **Interactive Astronomy & Astrology Glossary (`sozluk.html`):** 54 searchable terms across Astrophysics, Natal Chart & Aspects, Ancient Calendars & Culture, and Observation & Constellations with formulas, examples, A–Z jump bar, and clickable related terms.
+- **Fully Integrated Cosmic Space Passport (`pasaport.html`):** Native `#appTopNav` integration, 3-column guide strip, scientific *"How Is It Calculated?"* notes, latitude-aware Earth axial spin velocity, 6-planet progress bars, full 30-language translation, and vibrant Spectral Observatory `1080×1920` PNG export.
+- **Vibrant Spectral Observatory Theme (App + Website):** Midnight Sapphire (`#070B16` / `#101A32`), Solar Gold (`#FFB636`), Aurora Teal (`#26E6CB`), Nebula Coral (`#FF5D7A`), and Stellar Cobalt (`#4F8CFF`) with subtle balanced outer margins and refreshed preview screenshots.
+- **Direct GitHub Download Flow:** Official website download links point directly to `github.com/korkusuz103pro-svg/cosmoborn`.
+
 ## [4.0.0] — 2026-12-27 (Apex Edition · Windows-Only 1-Trial Release)
 ### Added
 - **Interactive 3D Celestial Orrery:** Real-time 3D perspective Solar System synced to the birth Julian Day with drag-to-orbit, zoom, Saturn rings, Earth–Moon orbit, and clickable planet telemetry HUD. *(Time-lapse playback reserved for the Full Edition.)*
