@@ -2,37 +2,40 @@
 
 **English** | [Türkçe](README.tr.md)
 
-[![Release](https://img.shields.io/github/v/release/korkusuz103pro-svg/cosmoborn?label=release&color=D97757)](https://github.com/korkusuz103pro-svg/cosmoborn/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%20x64%20Portable-2D313B)](#download-windows-x64-portable)
-[![Languages](https://img.shields.io/badge/languages-30%20(incl.%20RTL)-E2B98B)](#why-cosmoborn)
+[![Release](https://img.shields.io/github/v/release/korkusuz103pro-svg/cosmoborn?label=release&color=FFB636)](https://github.com/korkusuz103pro-svg/cosmoborn/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64%20Portable-101A32)](#download-windows-x64-portable)
+[![Languages](https://img.shields.io/badge/languages-30%20(incl.%20RTL)-26E6CB)](#why-cosmoborn)
 [![CI](https://img.shields.io/github/actions/workflow/status/korkusuz103pro-svg/cosmoborn/ci.yml?branch=main&label=CI)](https://github.com/korkusuz103pro-svg/cosmoborn/actions)
-[![License](https://img.shields.io/badge/license-Evaluation%20%2F%20No%20Source-7A9480)](LICENSE)
+[![License](https://img.shields.io/badge/license-Evaluation%20%2F%20No%20Source-4F8CFF)](LICENSE)
 
-> **Cosmoborn v4.0.0 Apex Edition — Explore the exact sky of the moment you were born in an interactive 3D Solar System, precision natal aspect wheel, and 30 languages. Windows x64 Portable, 100% offline.**
+> **Cosmoborn v4.0.0 Spectral Observatory — Explore the exact sky of the moment you were born in an interactive 3D Solar System, precision natal aspect wheel, Cosmic Space Passport (zero horoscopes), 54-term Astronomy Glossary, and 30 languages. Windows x64 Portable, 100% offline.**
 
 ![Cosmoborn Observatory Sky Map](assets/previews/preview_harita.png)
 
 ---
 
+## What's New in v4.0.0 Spectral Observatory
+
+- **Interactive Astronomy & Astrology Glossary (`sozluk.html`):** 54 searchable, category-filterable terms across Astrophysics & Celestial Mechanics, Natal Chart & Aspects, Ancient Calendars & Culture, and Observation & Constellations — complete with formulas, real examples, A–Z jump bar, and clickable related terms.
+- **Fully Integrated Cosmic Space Passport (`pasaport.html`):** Native top navigation, profile sync, scientific *"How Is It Calculated?"* explainers for all 4 sections, latitude-aware Earth axial spin velocity, planetary birthday progress bars, full 30-language translation, and one-click `1080×1920` PNG export.
+- **Vibrant Spectral Observatory Redesign (App + Website):** Midnight Sapphire surfaces (`#070B16` / `#101A32`) paired with Solar Gold (`#FFB636`), Aurora Teal (`#26E6CB`), Nebula Coral (`#FF5D7A`), and Stellar Cobalt (`#4F8CFF`) — high contrast, crisp hairline depth, and balanced outer margins.
+- **Direct GitHub Download Flow:** The official website links directly to this repository's verified Windows x64 release.
+
 ## Why Cosmoborn?
 
-Most sky and chart apps require an account, send birth data to third-party servers, or only show a single Western zodiac wheel. **Cosmoborn** runs locally on Windows as an offline astronomical observatory and comparative cultural-calendar atlas. **Source code is intentionally not distributed in this repository** — only documentation, verification checksums, previews, and the signed/checksummed evaluation binary release are hosted here.
+Most sky and chart apps require an account, send birth data to third-party servers, or only show a single Western zodiac wheel. **Cosmoborn** runs locally on Windows as an offline astronomical observatory and comparative cultural-calendar atlas. **Source code is intentionally not distributed in this repository** — only documentation, verification checksums, previews, and the checksummed evaluation binary release are hosted here.
 
-- **Interactive 3D Celestial Orrery (`harita.html`):** Real J2000 planetary longitudes rendered in 3D perspective with drag-to-orbit, zoom, glowing Sun, Saturn's rings, Earth–Moon system, and clickable planet telemetry HUD. *(Time-lapse playback is unlocked in the full edition.)*
+- **Interactive 3D Celestial Orrery (`harita.html`):** Real J2000 planetary longitudes rendered in 3D perspective with drag-to-orbit, zoom, glowing Sun, Saturn's rings, Earth–Moon system, and clickable planet telemetry HUD.
 - **Precision 12-House Natal Aspect Wheel (`analiz.html`):** Circular zodiac wheel anchored at `ASC`/`MC` with anti-overlap planetary placement, retrograde `℞` markers, color-coded aspect chords, hover inspector, and `1200×1200` PNG export.
-- **Cosmic Space Passport (`pasaport.html` — Zero Horoscopes, 100% Astrophysics):** Live ticking space odometer (billion km traveled since birth), Starlight Time Machine (45 real Hipparcos/Gaia stars matching your birth year), 10,000th-day countdown, UN birth-year population curve, exact ages on 6 planets, and one-click `1080×1920` PNG export.
-- **Pure 144 FPS 5-Act Cinema Intro (`intro-animation.js`):** Instant procedural dome aperture chronometer, 650-star warp tunnel, J2000 Solar System lock, **all 20 bright constellations brought to the razor-sharp foreground** (Sun receding softly behind), and a full-brightness 12-zodiac seal with opaque curtain exit.
-- **Full-Bleed Silent Observatory UI:** Edge-to-edge frameless layout with zero side margins, distraction-free silent operation (no audio engine), and harmonized Obsidian + Brass boot/shutdown animations.
-- **Local Sky Journal (`kesfet.html#journal`):** 100% local personal reflections automatically stamped with that day's computed Moon phase & illumination %, exportable as Markdown or JSON.
+- **Cosmic Space Passport (`pasaport.html` — Zero Horoscopes, 100% Astrophysics):** Live ticking space odometer, Starlight Time Machine (45 Hipparcos/Gaia stars), 10,000th-day countdown, UN birth-year population curve, exact ages on 6 planets, and `1080×1920` PNG export.
 - **5 Historical & Astronomical Traditions:** Tropical Sun sign, Lunar phase & Moon sign (ELP-2000), Ancient Chinese zodiac (Wu Xing), Ancient Turkic 12-Animal calendar (Nevruz epoch), and Classical *İlm-i Ahkâm-ı Nücûm* (28 lunar mansions).
-- **Interactive Discover Hub & 31 High-FPS Transitions:** Cursor-rub **Torch Ignition Ritual**, Mood Resonance Crystal, 30-question offline Astronomy & Calendar Quiz Arena, 30 holographic badges, and 31 zero-`shadowBlur` canvas transitions.
-- **30 Languages (RTL Included) & ⚡ Lite Mode:** Full right-to-left layout support for Arabic (`ar`), Persian (`fa`), and Urdu (`ur`), plus flexible `720×540+` Lite Mode for older PCs.
+- **30 Languages (RTL Included) & Lite Mode:** Full right-to-left layout support for Arabic (`ar`), Persian (`fa`), and Urdu (`ur`), plus flexible `720×540+` Lite Mode for older PCs.
 
 ---
 
 ## Download (Windows x64 Portable)
 
-The **GitHub Evaluation Build (`v4.0.0`)** is distributed **exclusively as a Windows x64 portable `.exe`** and grants **1 full birth-chart trial per device** (hardware-bound seal). macOS and Linux builds have been retired in `v4.0.0` to focus exclusively on Windows quality and security.
+The **GitHub Evaluation Build (`v4.0.0`)** is distributed **exclusively as a Windows x64 portable `.exe`** and grants **1 full birth-chart trial per device** (hardware-bound seal).
 
 | Platform | Package | Min. Requirements |
 | --- | --- | --- |
@@ -55,9 +58,13 @@ Get-FileHash "Cosmoborn.4.0.0-GitHub-Trial.exe" -Algorithm SHA256
 
 ## Screenshots
 
-| 5 Burç & Takvim Sistemi | İki Kişilik Uyum (Tam Sürüm) | 9:16 Story Kartı |
+| Cosmic Space Passport (`pasaport.html`) | Astronomy & Astrology Glossary (`sozluk.html`) |
+| :---: | :---: |
+| ![Cosmic Space Passport](assets/previews/preview_pasaport.png) | ![Astronomy Glossary](assets/previews/preview_sozluk.png) |
+
+| 5 Zodiac & Calendar Systems | Two-Person Synastry (Full Edition) | 12-House Aspect Wheel |
 | :---: | :---: | :---: |
-| ![5 Zodiac Systems](assets/previews/preview_burclar.png) | ![Two-Person Synastry](assets/previews/preview_uyum.png) | ![Story Export](assets/previews/preview_story.png) |
+| ![5 Zodiac Systems](assets/previews/preview_burclar.png) | ![Two-Person Synastry](assets/previews/preview_uyum.png) | ![Aspect Wheel](assets/previews/preview_story.png) |
 
 ---
 
@@ -68,19 +75,6 @@ Get-FileHash "Cosmoborn.4.0.0-GitHub-Trial.exe" -Algorithm SHA256
 - **Regression & Integrity CI:** Every push and PR runs checks in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) verifying required governance files, JSON fixtures, single Windows `.exe` checksum format, zero leaked secrets, and zero leaked source files.
 - **Privacy:** No birth data is stored on any server, logged, or sold; see [`SECURITY.md`](SECURITY.md) and [`PRIVACY.md`](PRIVACY.md).
 - **Releases:** SHA-256 checksums are published on every GitHub Release (`checksums/SHA256SUMS.txt`).
-
----
-
-## Roadmap
-
-- [x] Offline astronomical core (JD, GMST/LST, ASC, MC, 12 houses, aspects, retrograde, transits)
-- [x] Interactive 3D Celestial Orrery & Precision Natal Aspect Wheel (`v4.0.0`)
-- [x] Full-bleed silent UI, 6-Act Cinema map intro & Obsidian+Brass boot/shutdown (`v4.0.0`)
-- [x] Full-DOM lossless 30-language translation engine with RTL support (`v4.0.0`)
-- [x] Interactive Discover Hub (Torch Ignition Ritual, Mood Crystal, 30-question Quiz, 30 badges)
-- [x] 31 high-FPS GPU cosmic page transitions & 30 languages with full RTL support
-- [x] Windows x64 Portable single-trial release with SHA-256 checksum
-- [ ] Expanded golden fixture dataset for polar latitudes & historical DST boundaries
 
 ---
 
