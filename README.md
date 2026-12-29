@@ -1,86 +1,56 @@
-# Cosmoborn
+# Cosmoborn `v4.1.0` — TÜBİTAK Final Edition
 
 **English** | [Türkçe](README.tr.md)
 
-[![Release](https://img.shields.io/github/v/release/korkusuz103pro-svg/cosmoborn?label=release&color=FFB636)](https://github.com/korkusuz103pro-svg/cosmoborn/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%20x64%20Portable-101A32)](#download-windows-x64-portable)
-[![Languages](https://img.shields.io/badge/languages-30%20(incl.%20RTL)-26E6CB)](#why-cosmoborn)
-[![CI](https://img.shields.io/github/actions/workflow/status/korkusuz103pro-svg/cosmoborn/ci.yml?branch=main&label=CI)](https://github.com/korkusuz103pro-svg/cosmoborn/actions)
-[![License](https://img.shields.io/badge/license-Evaluation%20%2F%20No%20Source-4F8CFF)](LICENSE)
+[![Release](https://img.shields.io/badge/release-v4.1.0-26E6CB?style=flat-square)](https://github.com/korkusuz103pro-svg/cosmoborn/releases/latest)
+[![Platform](https://img.shields.io/badge/Windows-10%2F11%20x64%20Portable-4F8CFF?style=flat-square)](https://github.com/korkusuz103pro-svg/cosmoborn/releases/latest)
+[![JPL DE440](https://img.shields.io/badge/NASA%20JPL%20DE440-45%2F45%20PASS%20(MAE%201.54%E2%80%B2)-FFB636?style=flat-square)](docs/methodology.md)
+[![Privacy](https://img.shields.io/badge/Privacy-Zero--Retention%20Offline-26E6CB?style=flat-square)](PRIVACY.md)
 
-> **Cosmoborn v4.0.0 Spectral Observatory — Explore the exact sky of the moment you were born in an interactive 3D Solar System, precision natal aspect wheel, Cosmic Space Passport (zero horoscopes), 54-term Astronomy Glossary, and 30 languages. Windows x64 Portable, 100% offline.**
+> **100% offline Windows astronomy, natal chart, 3D Solar System, and cultural calendar observatory with live NASA JPL Horizons DE440 verification, zero external telemetry, and strict CSP privacy.**
 
-![Cosmoborn Observatory Sky Map](assets/previews/preview_harita.png)
-
----
-
-## What's New in v4.0.0 Spectral Observatory
-
-- **Interactive Astronomy & Astrology Glossary (`sozluk.html`):** 54 searchable, category-filterable terms across Astrophysics & Celestial Mechanics, Natal Chart & Aspects, Ancient Calendars & Culture, and Observation & Constellations — complete with formulas, real examples, A–Z jump bar, and clickable related terms.
-- **Fully Integrated Cosmic Space Passport (`pasaport.html`):** Native top navigation, profile sync, scientific *"How Is It Calculated?"* explainers for all 4 sections, latitude-aware Earth axial spin velocity, planetary birthday progress bars, full 30-language translation, and one-click `1080×1920` PNG export.
-- **Vibrant Spectral Observatory Redesign (App + Website):** Midnight Sapphire surfaces (`#070B16` / `#101A32`) paired with Solar Gold (`#FFB636`), Aurora Teal (`#26E6CB`), Nebula Coral (`#FF5D7A`), and Stellar Cobalt (`#4F8CFF`) — high contrast, crisp hairline depth, and balanced outer margins.
-- **Direct GitHub Download Flow:** The official website links directly to this repository's verified Windows x64 release.
+![Cosmoborn v4.1.0 Social Preview](assets/social-preview.png)
 
 ## Why Cosmoborn?
-
-Most sky and chart apps require an account, send birth data to third-party servers, or only show a single Western zodiac wheel. **Cosmoborn** runs locally on Windows as an offline astronomical observatory and comparative cultural-calendar atlas. **Source code is intentionally not distributed in this repository** — only documentation, verification checksums, previews, and the checksummed evaluation binary release are hosted here.
-
-- **Interactive 3D Celestial Orrery (`harita.html`):** Real J2000 planetary longitudes rendered in 3D perspective with drag-to-orbit, zoom, glowing Sun, Saturn's rings, Earth–Moon system, and clickable planet telemetry HUD.
-- **Precision 12-House Natal Aspect Wheel (`analiz.html`):** Circular zodiac wheel anchored at `ASC`/`MC` with anti-overlap planetary placement, retrograde `℞` markers, color-coded aspect chords, hover inspector, and `1200×1200` PNG export.
-- **Cosmic Space Passport (`pasaport.html` — Zero Horoscopes, 100% Astrophysics):** Live ticking space odometer, Starlight Time Machine (45 Hipparcos/Gaia stars), 10,000th-day countdown, UN birth-year population curve, exact ages on 6 planets, and `1080×1920` PNG export.
-- **5 Historical & Astronomical Traditions:** Tropical Sun sign, Lunar phase & Moon sign (ELP-2000), Ancient Chinese zodiac (Wu Xing), Ancient Turkic 12-Animal calendar (Nevruz epoch), and Classical *İlm-i Ahkâm-ı Nücûm* (28 lunar mansions).
-- **30 Languages (RTL Included) & Lite Mode:** Full right-to-left layout support for Arabic (`ar`), Persian (`fa`), and Urdu (`ur`), plus flexible `720×540+` Lite Mode for older PCs.
-
----
-
-## Download (Windows x64 Portable)
-
-The **GitHub Evaluation Build (`v4.0.0`)** is distributed **exclusively as a Windows x64 portable `.exe`** and grants **1 full birth-chart trial per device** (hardware-bound seal).
-
-| Platform | Package | Min. Requirements |
-| --- | --- | --- |
-| **Windows (x64 Portable)** | [`Cosmoborn.4.0.0-GitHub-Trial.exe`](https://github.com/korkusuz103pro-svg/cosmoborn/releases/latest) | Windows 10/11 (64-bit) · 2-core CPU · 4 GB RAM (`2 GB` Lite Mode) · 350 MB disk |
-
-> Full multi-profile, 3D Orrery time-lapse, 1900–2050 Time Machine, and 2-person synastry features are available in the Full Edition via the [official website](https://cosmoborn.cosmoborn-tr.workers.dev/) or `supportcosmoborn@gmail.com`.
-
-### Quick Start (30 Seconds)
-
-**Verify the SHA-256 checksum** before running (see [`checksums/SHA256SUMS.txt`](checksums/SHA256SUMS.txt)):
-
-```powershell
-# Windows (PowerShell)
-Get-FileHash "Cosmoborn.4.0.0-GitHub-Trial.exe" -Algorithm SHA256
-```
-
-> **First-run Windows note:** Unsigned community builds may trigger Windows SmartScreen (*More info → Run anyway*). Always verify the SHA-256 hash matches the release notes first.
-
----
-
-## Screenshots
-
-| Cosmic Space Passport (`pasaport.html`) | Astronomy & Astrology Glossary (`sozluk.html`) |
-| :---: | :---: |
-| ![Cosmic Space Passport](assets/previews/preview_pasaport.png) | ![Astronomy Glossary](assets/previews/preview_sozluk.png) |
-
-| 5 Zodiac & Calendar Systems | Two-Person Synastry (Full Edition) | 12-House Aspect Wheel |
-| :---: | :---: | :---: |
-| ![5 Zodiac Systems](assets/previews/preview_burclar.png) | ![Two-Person Synastry](assets/previews/preview_uyum.png) | ![Aspect Wheel](assets/previews/preview_story.png) |
-
----
+- **Research-Grade Ephemeris (8 Planets):** NASA JPL Standish Table 1 Keplerian elements (Mercury–Neptune, Earth as observer) with J2000→date precession, **Espenak & Meeus ΔT (`TT − UT1`)**, **IAU 1980 nutation (`Δψ`, `Δε`)**, and **GAST**.
+- **Live NASA JPL Horizons DE440 Verification:** Built-in Ephemeris Lab runs **45 checkpoints** (5 historical epochs × 9 bodies, 1969–2024) right inside the app (`MAE = 1.54′`, `RMSE = 2.50′`, `Max = 9.36′`).
+- **3 House Systems:** **Placidus**, **Equal House**, and **Whole Sign** with automatic polar-circle (`|φ| > 66°`) fallback and instant Natal Aspect Wheel redraw.
+- **Cosmic Space Passport (`pasaport.html`):** Zero fortune-telling — live space odometer (Planck 2018 CMB `369.82 km/s`), 45 Hipparcos/Gaia star Light-Year Time Capsule, 10,000th-day countdown, and 7-planet ages.
+- **66-Term Scientific Glossary (`sozluk.html`):** Searchable formulas, examples, A–Z jump bar, and cross-linked concepts.
+- **5 Cultural Calendar Traditions:** Western Tropical, Lunar, Ancient Chinese, Old Turkic 12-Animal, and *İlm-i Ahkâm-ı Nücûm*.
+- **1-Click Scientific Export:** Export **CSV** ephemeris tables and **JSON** scientific verification reports directly from the app.
+- **30 Languages (incl. 3 RTL):** Lossless offline translation engine (`ar`, `fa`, `ur` RTL supported).
 
 ## Trust & Verification
-
-- **No Source Code Distribution:** Source files are excluded and enforced via CI; the packaged binary uses AST string obfuscation, AES-256-GCM vault sealing, and hardened Electron fuses.
 - **Ephemeris & Conventions:** Documented in [`docs/methodology.md`](docs/methodology.md) and [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
-- **Regression & Integrity CI:** Every push and PR runs checks in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) verifying required governance files, JSON fixtures, single Windows `.exe` checksum format, zero leaked secrets, and zero leaked source files.
-- **Privacy:** No birth data is stored on any server, logged, or sold; see [`SECURITY.md`](SECURITY.md) and [`PRIVACY.md`](PRIVACY.md).
-- **Releases:** SHA-256 checksums are published on every GitHub Release (`checksums/SHA256SUMS.txt`).
+- **Regression & Integrity:** Automated CI verifies zero leaked source/binary files in this showcase repository.
+- **Privacy:** Zero accounts, zero tracking, zero birth data sent to any server; see [`SECURITY.md`](SECURITY.md) and [`PRIVACY.md`](PRIVACY.md).
+- **Releases:** SHA-256 checksums published in [`checksums/SHA256SUMS.txt`](checksums/SHA256SUMS.txt) for every GitHub Release.
 
----
+| Epoch (UTC) | ΔT | Sun | Moon | Mercury | Venus | Mars | Jupiter | Saturn | Uranus | Neptune |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| J2000.0 (`2000-01-01 12:00`) | +63.87 s | `0.84′` | `1.64′` | `1.10′` | `0.80′` | `0.80′` | `6.01′` | `9.36′` | `0.54′` | `0.11′` |
+| 2024 Equinox (`2024-03-20 03:06`) | +73.99 s | `0.56′` | `1.90′` | `0.63′` | `0.65′` | `0.46′` | `2.74′` | `4.55′` | `1.23′` | `0.13′` |
+| 2024 Eclipse (`2024-04-08 18:18`) | +74.04 s | `0.66′` | `0.56′` | `0.10′` | `0.71′` | `0.56′` | `2.45′` | `4.65′` | `1.31′` | `0.11′` |
+| 2020 Conjunction (`2020-12-21 18:20`) | +72.13 s | `0.66′` | `1.01′` | `0.99′` | `0.76′` | `0.93′` | `0.31′` | `3.17′` | `2.00′` | `1.04′` |
+| 1969 Apollo 11 (`1969-07-20 20:17`) | +39.74 s | `0.48′` | `1.26′` | `0.96′` | `0.45′` | `0.44′` | `0.80′` | `7.89′` | `0.78′` | `0.07′` |
 
-## Contributing, Security & Legal Notice
+## Screenshots
+| Sky Map & 3D Solar System | 12-House Natal Aspect Wheel |
+|---|---|
+| ![Sky Map](assets/previews/preview_harita.png) | ![Natal Wheel](assets/previews/preview_story.png) |
+| **Cosmic Passport (Zero Fortune-Telling)** | **66-Term Astronomy Glossary** |
+| ![Cosmic Passport](assets/previews/preview_pasaport.png) | ![Glossary](assets/previews/preview_sozluk.png) |
 
-- **Educational & Cultural Scope:** Cosmoborn is a student astronomy and cultural-history project (Istikbal Science & Technology Club). It does **not** provide fortune-telling, prophecy, medical, psychological, or legal advice (compliant with Turkish Law No. 677 & KVKK No. 6698).
-- **AI Transparency:** Portions of UI copy, documentation, and build tooling were developed with AI-assisted engineering workflows and manually reviewed/verified with automated test suites.
-- **Contact & Full Edition Requests:** [`supportcosmoborn@gmail.com`](mailto:supportcosmoborn@gmail.com)
-- **License:** See [`LICENSE`](LICENSE).
+## Download (Windows 10/11 x64 Portable Evaluation)
+- **File:** `Cosmoborn.4.1.0-GitHub-Trial.exe` (`83,409,187` B / `79.55 MB`)
+- **SHA-256:** `09F82C857A26C9E3EF902EB7207B0A09C99880AB61712FF591A963785C36A149`
+- **Verify (PowerShell):**
+  ```powershell
+  Get-FileHash .\Cosmoborn.4.1.0-GitHub-Trial.exe -Algorithm SHA256
+  ```
+- **Website:** https://cosmoborn.cosmoborn-tr.workers.dev
+
+> This repository hosts **documentation, verification benchmarks, checksums, and release binaries only** (proprietary source code is not distributed here).
+
+Compare 3 birth charts against your preferred ephemeris tool and open an **Ephemeris Discrepancy** issue if you spot any difference!
