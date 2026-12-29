@@ -2,6 +2,21 @@
 
 All notable changes to Cosmoborn releases are documented in this file.
 
+## [4.1.0] — 2026-12-29 (TÜBİTAK Final Edition · 8 Planets, NASA JPL DE440 Verification, ΔT/Nutation & Placidus)
+### Added
+- **Research-Grade Ephemeris Engine:** Added **Uranus & Neptune** (all 8 Solar System planets, NASA JPL Standish Table 1 + J2000→date precession), **Espenak & Meeus ΔT (`TT − UT1`)**, **IAU 1980 Nutation (`Δψ`, `Δε`)**, true obliquity `ε`, and **`GAST`**.
+- **Live NASA JPL Horizons DE440 Verification Lab (`analiz.html`):** Evaluates 5 historical epochs × 9 bodies (**45/45 checkpoints**) live in-app with **`MAE = 1.54′`**, **`RMSE = 2.50′`**, **`Max = 9.36′`** (Neptune 1969: `0.07′`, Mercury 2024 eclipse: `0.10′`).
+- **3 House Systems:** **Placidus**, **Equal House**, and **Whole Sign** switcher with instant Natal Wheel & 12-House redraw and safe polar-circle fallback (`|φ| > 66°`).
+- **Astronomical Twilight & 90-Day Events:** Sunrise/sunset, civil/nautical/astronomical twilight, equinox/solstice bisection, eclipse node detection (`|β☾| < 1.55°`), supermoon proximity, and planetary oppositions across all 7 geocentric planets.
+- **Expanded Glossary & Starlight Data:** Glossary expanded **54 → 66 terms**; Cosmic Passport updated with **45 Hipparcos/Gaia stars** (incl. Canopus), **Neptune**, and **Planck 2018 CMB velocity (`369.82 km/s`)**.
+- **Scientific Export:** 1-click **CSV** ephemeris and **JSON** scientific report export via allowlisted IPC (`cosmoborn:save-text`).
+
+### Fixed & Hardened
+- Fixed J2000 fallback date bug in **3D Orrery** & **Natal Aspect Wheel** (`computeResultData()` now exposes top-level `jd`, `jdTT`, `deltaTSec`, `nutation`, `gastDeg`, `houseSystem`, `twilight`).
+- Restyled **Natal Aspect Wheel** & **Share Card** to Spectral Midnight Sapphire (`#0F285C` → `#040A1A`).
+- Removed **all remaining inline styles**: **18/18 HTML pages** pass strict CSP (`0` inline scripts, `0` inline styles, `0` inline handlers).
+- Fixed `i18n.js` `[data-i18n]` / `[data-nav-id]` cache skip during `tr → en → ar → tr` language switches.
+
 ## [4.0.0] — 2026-12-28 (Spectral Observatory · Glossary, Integrated Passport & Refreshed Previews)
 ### Added
 - **Interactive Astronomy & Astrology Glossary (`sozluk.html`):** 54 searchable terms across Astrophysics, Natal Chart & Aspects, Ancient Calendars & Culture, and Observation & Constellations with formulas, examples, A–Z jump bar, and clickable related terms.
