@@ -1,6 +1,5 @@
 {
   "version": "4.1.1",
-  "releaseDate": "2027-01-02",
   "fileName": "Cosmoborn.4.1.1-GitHub-Trial.exe",
   "sizeBytes": 83435265,
   "sizeMB": "79.57",
@@ -8,14 +7,5 @@
   "virusTotalUrl": "https://www.virustotal.com/gui/file/84512EFD84DA2435FBE0C732DA9DDBEE8895BE3418577835158F0846E238D513",
   "verifyCommand": "Get-FileHash .\\Cosmoborn.4.1.1-GitHub-Trial.exe -Algorithm SHA256",
   "attestationCommand": "gh attestation verify Cosmoborn.4.1.1-GitHub-Trial.exe --repo korkusuz103pro-svg/cosmoborn",
-  "liveLabUrl": "https://cosmoborn.cosmoborn-tr.workers.dev/lab",
-  "benchmarks": {
-    "source": "NASA JPL Horizons DE440 (500@399, ObsEcLon, LT+S)",
-    "checkpoints": 108,
-    "epochs": 12,
-    "bodies": 9,
-    "maeArcmin": 0.02,
-    "rmseArcmin": 0.03,
-    "maxArcmin": 0.15
-  }
+  "liveLabUrl": "https://cosmoborn.cosmoborn-tr.workers.dev/lab"
 }
