@@ -1,0 +1,50 @@
+{
+  "id": "tromso-polar-fallback",
+  "description": "Arctic Circle Summer Solstice (|lat| > 66 deg -> automatic Equal House fallback)",
+  "input": {
+    "date": "2024-06-21",
+    "time": "12:00",
+    "place": "Tromsø",
+    "latitudeDeg": 69.6492,
+    "longitudeDeg": 18.9553,
+    "ianaTimezone": "Europe/Oslo",
+    "utcOffsetHours": 2,
+    "houseSystemRequested": "placidus"
+  },
+  "timeScales": {
+    "jdUT": 2460482.916667,
+    "jdTT": 2460482.917525,
+    "deltaTSec": 74.14,
+    "gastDeg": 60.09378,
+    "lstDeg": 79.04908
+  },
+  "houseSystemUsed": "equal",
+  "houseFallbackApplied": true,
+  "ascendantLonDeg": 173.96,
+  "midheavenLonDeg": 79.93,
+  "longitudesDeg": {
+    "sun": 90.5313,
+    "moon": 262.6072,
+    "mercury": 98.665,
+    "venus": 95.1145,
+    "mars": 39.0244,
+    "jupiter": 66.0709,
+    "saturn": 349.4502,
+    "uranus": 55.284,
+    "neptune": 359.8943
+  },
+  "houseCuspsDeg": [
+    173.96,
+    203.96,
+    233.96,
+    263.96,
+    293.96,
+    323.96,
+    353.96,
+    23.96,
+    53.96,
+    83.96,
+    113.96,
+    143.96
+  ]
+}

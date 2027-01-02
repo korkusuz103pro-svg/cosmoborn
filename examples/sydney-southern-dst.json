@@ -1,0 +1,50 @@
+{
+  "id": "sydney-southern-dst",
+  "description": "Southern Hemisphere Summer DST (UTC+11 AEDT, Placidus houses)",
+  "input": {
+    "date": "2024-01-15",
+    "time": "09:30",
+    "place": "Sydney",
+    "latitudeDeg": -33.8688,
+    "longitudeDeg": 151.2093,
+    "ianaTimezone": "Australia/Sydney",
+    "utcOffsetHours": 11,
+    "houseSystemRequested": "placidus"
+  },
+  "timeScales": {
+    "jdUT": 2460324.4375,
+    "jdTT": 2460324.438355,
+    "deltaTSec": 73.9,
+    "gastDeg": 91.38893,
+    "lstDeg": 242.59823
+  },
+  "houseSystemUsed": "placidus",
+  "houseFallbackApplied": false,
+  "ascendantLonDeg": 336.95,
+  "midheavenLonDeg": 244.56,
+  "longitudesDeg": {
+    "sun": 294.2543,
+    "moon": 341.6384,
+    "mercury": 270.908,
+    "venus": 259.6517,
+    "mars": 277.7183,
+    "jupiter": 35.8939,
+    "saturn": 334.6505,
+    "uranus": 49.1717,
+    "neptune": 355.3301
+  },
+  "houseCuspsDeg": [
+    336.95,
+    2.41,
+    32.17,
+    64.56,
+    87.22,
+    110.65,
+    156.95,
+    182.41,
+    212.17,
+    244.56,
+    267.22,
+    290.65
+  ]
+}

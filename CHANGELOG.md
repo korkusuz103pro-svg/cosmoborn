@@ -2,43 +2,30 @@
 
 All notable changes to Cosmoborn releases are documented in this file.
 
-## [4.1.0] — 2026-12-29 (TÜBİTAK Final Edition · 8 Planets, NASA JPL DE440 Verification, ΔT/Nutation & Placidus)
+## [4.1.0] — 2027-01-02 (TÜBİTAK Final Edition · Production Hardening & Benchmark Pack)
 ### Added
-- **Research-Grade Ephemeris Engine:** Added **Uranus & Neptune** (all 8 Solar System planets, NASA JPL Standish Table 1 + J2000→date precession), **Espenak & Meeus ΔT (`TT − UT1`)**, **IAU 1980 Nutation (`Δψ`, `Δε`)**, true obliquity `ε`, and **`GAST`**.
-- **Live NASA JPL Horizons DE440 Verification Lab (`analiz.html`):** Evaluates 5 historical epochs × 9 bodies (**45/45 checkpoints**) live in-app with **`MAE = 1.54′`**, **`RMSE = 2.50′`**, **`Max = 9.36′`** (Neptune 1969: `0.07′`, Mercury 2024 eclipse: `0.10′`).
-- **3 House Systems:** **Placidus**, **Equal House**, and **Whole Sign** switcher with instant Natal Wheel & 12-House redraw and safe polar-circle fallback (`|φ| > 66°`).
-- **Astronomical Twilight & 90-Day Events:** Sunrise/sunset, civil/nautical/astronomical twilight, equinox/solstice bisection, eclipse node detection (`|β☾| < 1.55°`), supermoon proximity, and planetary oppositions across all 7 geocentric planets.
-- **Expanded Glossary & Starlight Data:** Glossary expanded **54 → 66 terms**; Cosmic Passport updated with **45 Hipparcos/Gaia stars** (incl. Canopus), **Neptune**, and **Planck 2018 CMB velocity (`369.82 km/s`)**.
-- **Scientific Export:** 1-click **CSV** ephemeris and **JSON** scientific report export via allowlisted IPC (`cosmoborn:save-text`).
+- **Reproducible NASA JPL DE440 Proof Pack:** Published `docs/benchmarks/jpl-de440-45-checkpoints.json`, `.csv`, and standalone Python verifier `docs/benchmarks/verify_metrics.py` (`45/45` checkpoints, `MAE = 1.54′`, `RMSE = 2.50′`, `Max = 9.36′`), plus 4 numerical golden fixtures in `examples/` (İstanbul J2000.0, Tromsø polar fallback, Sydney southern summer DST).
+- **100% Offline Typography & Historical IANA/DST:** Bundled 14 local `.woff2` font files (`Plus Jakarta Sans`, `JetBrains Mono`) removing all external font CDN calls; added `resolveHistoricalTzOffset()` supporting pre-2016 Turkey winter/summer DST (`UTC+2`/`UTC+3`) and global IANA zones.
+- **Salt Bilimsel Mod & Grouped Navigation:** Separated Astrophysics/Observatory tools from Cultural/Historical traditions in the top bar with a one-click scientific mode toggle for jury presentations.
+- **Unified Docked Observatory Bar:** Replaced floating corner buttons and side arrows with one zero-overlap docked bottom bar (`#obsBottomBar`) across all **18 HTML pages** (`1` Home Hub + `17` sequential deck pages `01 / 17`–`17 / 17`).
+- **2D Star-Map Collision Avoidance:** Bounding-box label placement with zenith/compass/star exclusions and crisp single-line legend with degree badges.
+- **3-Chart Evaluation + Unlimited JPL DE440 Lab:** Updated GitHub evaluation quota from 1 to **3 distinct birth charts** per device, while exempting all 5 built-in NASA JPL DE440 reference epochs.
 
-### Fixed & Hardened
-- Fixed J2000 fallback date bug in **3D Orrery** & **Natal Aspect Wheel** (`computeResultData()` now exposes top-level `jd`, `jdTT`, `deltaTSec`, `nutation`, `gastDeg`, `houseSystem`, `twilight`).
-- Restyled **Natal Aspect Wheel** & **Share Card** to Spectral Midnight Sapphire (`#0F285C` → `#040A1A`).
-- Removed **all remaining inline styles**: **18/18 HTML pages** pass strict CSP (`0` inline scripts, `0` inline styles, `0` inline handlers).
-- Fixed `i18n.js` `[data-i18n]` / `[data-nav-id]` cache skip during `tr → en → ar → tr` language switches.
+### Security & Visual System
+- **Active Palette:** Apple Pro Dark (`#000000` / `#1D1D1F` / `#F5F5F7`) with Nordic Slate-Steel accents (`#546A87` / `#637895` / `#768CAA` / `#9FB3CE`), `>= 4.5:1` WCAG AA contrast, Lucide SVG icons, and slate dotted glossary highlights.
+- **Cosmic Passport:** Standardized dual `km/sn` + `km/sa` velocity units, separated Solar System CMB dipole (`369.82 km/s`) from Local Group (`~627 km/s`), and updated planetary ages to **7 planets** (Mercury–Neptune).
+- **Desktop & Edge Hardening:** Removed all inline `onerror=` handlers, tightened CSP (`font-src 'self' data:`), added Cloudflare Turnstile + KV `jti` replay protection + real Rate Limiting bindings on the showcase Worker.
 
-## [4.0.0] — 2026-12-28 (Spectral Observatory · Glossary, Integrated Passport & Refreshed Previews)
+## [4.0.1] — 2026-12-28 (Glossary, Integrated Passport & Refreshed Previews)
 ### Added
-- **Interactive Astronomy & Astrology Glossary (`sozluk.html`):** 54 searchable terms across Astrophysics, Natal Chart & Aspects, Ancient Calendars & Culture, and Observation & Constellations with formulas, examples, A–Z jump bar, and clickable related terms.
-- **Fully Integrated Cosmic Space Passport (`pasaport.html`):** Native `#appTopNav` integration, 3-column guide strip, scientific *"How Is It Calculated?"* notes, latitude-aware Earth axial spin velocity, 6-planet progress bars, full 30-language translation, and vibrant Spectral Observatory `1080×1920` PNG export.
-- **Vibrant Spectral Observatory Theme (App + Website):** Midnight Sapphire (`#070B16` / `#101A32`), Solar Gold (`#FFB636`), Aurora Teal (`#26E6CB`), Nebula Coral (`#FF5D7A`), and Stellar Cobalt (`#4F8CFF`) with subtle balanced outer margins and refreshed preview screenshots.
-- **Direct GitHub Download Flow:** Official website download links point directly to `github.com/korkusuz103pro-svg/cosmoborn`.
+- **Interactive Astronomy & Astrology Glossary (`sozluk.html`):** Searchable terms across Astrophysics, Natal Chart & Aspects, Ancient Calendars & Culture, and Observation & Constellations.
+- **Integrated Cosmic Space Passport (`pasaport.html`):** Native top navigation integration, latitude-aware Earth axial spin velocity, planetary orbital progress bars, 30-language translation, and `1080×1920` PNG export.
 
-## [4.0.0] — 2026-12-27 (Apex Edition · Windows-Only 1-Trial Release)
+## [4.0.0] — 2026-12-27 (Apex Edition · Windows-Only Portable Release)
 ### Added
-- **Interactive 3D Celestial Orrery:** Real-time 3D perspective Solar System synced to the birth Julian Day with drag-to-orbit, zoom, Saturn rings, Earth–Moon orbit, and clickable planet telemetry HUD. *(Time-lapse playback reserved for the Full Edition.)*
-- **Precision Natal Aspect Geometry Wheel:** Circular 12-house zodiac wheel on `analiz.html` with ASC/MC axes, anti-overlap planet markers, retrograde `℞` badges, color-coded aspect chords, hover inspector, and `1200×1200` PNG export.
-- **Cosmic Space Passport (`pasaport.html`):** Built for astronomy lovers & skeptics alike — zero fortune-telling, 100% verifiable physics & time metrics: live ticking space odometer, 45-star Light-Year Time Capsule, 10,000th-day countdown, UN population curve, 6-planet ages & birthdays, and `1080×1920` PNG export.
-- **Pure 144 FPS 5-Act Procedural Intro:** Replaced external Blender video with an instant crisp procedural sequence highlighting **all 20 bright constellations** and the active **12-zodiac seal** at full foreground contrast (Sun softly behind) with opaque curtain exit.
-- **Full-Bleed Edge-to-Edge Layout:** Zero side margins across both the Windows app and showcase website.
-- **Full-DOM 30-Language Translation Engine:** Lossless `WeakMap` + `TreeWalker` + `MutationObserver` engine translating all 16 desktop pages and the full website (including RTL).
-- **Local Sky Journal:** Personal reflections stamped automatically with real Moon phase and illumination %, stored 100% locally with Markdown/JSON export.
-
-### Changed / Removed
-- **Removed Sound Engine & `⌘K` Command Palette:** Silent-by-design observatory experience with a cleaner top navigation bar.
-- **Harmonized Boot & Shutdown Palette:** Aligned boot and shutdown animations to the Warm Obsidian (`#0D0E11/#121316`) + Brass (`#D8A474`) + Ivory (`#F2EDE4`) palette.
-- **Windows x64 Portable Only:** Retired macOS (`arm64`/`x64`) and Linux (`x64`) builds to focus exclusively on the hardened Windows 10/11 (64-bit) portable `.exe` evaluation release.
-- **Zero Source Code Guarantee:** CI explicitly verifies zero source files exist in this repository.
+- **Interactive 3D Celestial Orrery & 12-House Natal Aspect Wheel:** Real-time 3D perspective Solar System and circular ASC/MC-anchored aspect chord wheel with `1200×1200` PNG export.
+- **144 FPS Procedural 5-Act Intro & 30-Language Engine:** Zero external video files; lossless `WeakMap` + `TreeWalker` + `MutationObserver` localization including `ar`, `fa`, `ur` RTL.
+- **Windows x64 Portable Only:** Retired macOS and Linux builds to focus exclusively on the hardened Windows 10/11 (64-bit) portable `.exe`.
 
 ## [3.5.0] — 2026-12-25 (Initial GitHub Release — Superseded)
-- Interactive Discover Hub (Torch Ignition Ritual, Mood Crystal, Quiz Arena, 30 badges), 31 GPU transitions, 30 languages (incl. RTL), and zero-overflow UI.
+- Interactive Discover Hub, 31 GPU transitions, and initial 30-language support.

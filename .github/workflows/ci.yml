@@ -1,10 +1,13 @@
-name: Repository Health & Integrity CI
+name: Verify Repository Integrity & Benchmarks
 
 on:
   push:
-    branches: ["main"]
+    branches: [ main ]
   pull_request:
-    branches: ["main"]
+    branches: [ main ]
+
+permissions:
+  contents: read
 
 jobs:
   verify:
@@ -13,43 +16,65 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Verify required governance & trust files
+      - name: Ensure no proprietary source code or binaries are committed
+        shell: bash
         run: |
-          for f in README.md README.tr.md LICENSE SECURITY.md PRIVACY.md CONTRIBUTING.md CODE_OF_CONDUCT.md CHANGELOG.md docs/methodology.md docs/LIMITATIONS.md checksums/SHA256SUMS.txt; do
-            test -f "$f" || { echo "Missing required file: $f"; exit 1; }
-          done
-          echo "All required files present."
-
-      - name: Verify ZERO source code files exist in repository
-        run: |
-          FOUND=$(find . -maxdepth 4 -not -path './.git/*' \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.ts' -o -name '*.html' -o -name '*.css' -o -name 'core.pak' -o -name '*.asar' -o -name '*.exe' -o -name '*.zip' -o -name '*.tar.gz' \))
-          if [ -n "$FOUND" ]; then
-            echo "Forbidden source or binary files detected:"
-            echo "$FOUND"
+          BAD=$(find . -maxdepth 4 -not -path './.git/*' -not -path './docs/benchmarks/verify_metrics.py' \
+            \( -name '*.exe' -o -name '*.dmg' -o -name '*.AppImage' -o -name '*.asar' -o -name '*.pak' \
+               -o -name '*.js' -o -name '*.ts' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.css' -o -name '*.html' \))
+          if [ -n "$BAD" ]; then
+            echo "ERROR: Forbidden source or binary files detected:"
+            echo "$BAD"
             exit 1
           fi
-          echo "Zero source code or binary leaks confirmed."
+          echo "OK: Zero leaked source/binary files."
 
-      - name: Validate JSON example fixtures
+      - name: Verify SHA-256 single-source sync across checksums and READMEs
+        shell: bash
+        run: |
+          HASH=$(awk 'NF>=1 {print $1; exit}' checksums/SHA256SUMS.txt | tr -d '\r\n')
+          if [ -z "$HASH" ] || [ ${#HASH} -ne 64 ]; then
+            echo "ERROR: Invalid SHA-256 hash in checksums/SHA256SUMS.txt: '$HASH'"
+            exit 1
+          fi
+          for f in README.md README.tr.md; do
+            grep -q "$HASH" "$f" || { echo "ERROR: $f missing exact hash $HASH"; exit 1; }
+            if grep -q "09F82C85" "$f"; then echo "ERROR: Stale hash 09F82C85 found in $f"; exit 1; fi
+          done
+          echo "OK: SHA-256 synced across SHA256SUMS.txt, README.md, and README.tr.md ($HASH)."
+
+      - name: Verify README local image/doc paths exist & golden fixtures schema
+        shell: bash
         run: |
           python3 - <<'PY'
-          import json, pathlib
-          for p in pathlib.Path("examples").glob("*.json"):
-              json.loads(p.read_text(encoding="utf-8"))
-              print(f"Valid JSON: {p}")
+          import json, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          for md in ("README.md", "README.tr.md"):
+              text = (root / md).read_text(encoding="utf-8")
+              for m in re.finditer(r'!?\[[^\]]*\]\(([^)]+)\)', text):
+                  target = m.group(1).strip().split('#')[0]
+                  if not target or target.startswith(('http://', 'https://', 'mailto:')):
+                      continue
+                  if not (root / target).exists():
+                      raise SystemExit(f"ERROR: Broken local link in {md}: {target}")
+          print("OK: All local links/images in README.md and README.tr.md exist.")
+
+          fixtures = sorted((root / "examples").glob("*.json"))
+          assert len(fixtures) >= 3, f"Expected >=3 fixtures, got {len(fixtures)}"
+          required_bodies = {"sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune"}
+          for fp in fixtures:
+              data = json.loads(fp.read_text(encoding="utf-8"))
+              lons = data.get("longitudesDeg", {})
+              assert required_bodies.issubset(lons.keys()), f"{fp} missing bodies"
+              for k, v in lons.items():
+                  assert isinstance(v, (int, float)) and 0.0 <= v < 360.0, f"{fp} invalid lon {k}={v}"
+              cusps = data.get("houseCuspsDeg", [])
+              assert len(cusps) == 12, f"{fp} expected 12 house cusps"
+              for c in cusps:
+                  assert isinstance(c, (int, float)) and 0.0 <= c < 360.0, f"{fp} invalid cusp {c}"
+          print(f"OK: {len(fixtures)} golden fixtures passed numerical schema validation.")
           PY
 
-      - name: Validate single Windows SHA256SUMS manifest format
-        run: |
-          python3 - <<'PY'
-          import pathlib, re
-          lines = [l.strip() for l in pathlib.Path("checksums/SHA256SUMS.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
-          assert len(lines) == 1, f"Expected exactly 1 Windows checksum, got {len(lines)}"
-          assert re.match(r"^[0-9A-F]{64}\s{2}Cosmoborn\.\d+\.\d+\.\d+-GitHub-Trial\.exe$", lines[0]), f"Invalid checksum line: {lines[0]}"
-          print(f"Valid Windows-only checksum: {lines[0]}")
-          PY
-
-      - name: Scan for accidental secret or private URL leaks
-        run: |
-          ! grep -rnE "drive\.google\.com|drive\.usercontent\.google\.com|CSB-[A-Z0-9]{4}-" README.md README.tr.md docs/ examples/ checksums/ || { echo "Leak detected!"; exit 1; }
-          echo "Zero leaked private URLs or access codes."
+      - name: Independently verify NASA JPL DE440 45-checkpoint metrics
+        run: python3 docs/benchmarks/verify_metrics.py

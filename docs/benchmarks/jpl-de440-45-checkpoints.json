@@ -1,0 +1,394 @@
+{
+  "schemaVersion": "1.0",
+  "software": "Cosmoborn v4.1.0 — TÜBİTAK Final Edition",
+  "generatedAt": "2027-01-02T00:00:00Z",
+  "ephemerisSource": {
+    "reference": "NASA JPL Horizons DE440",
+    "center": "500@399 (Geocentric Earth center)",
+    "frame": "Ecliptic and Mean/True Equinox of Date (ObsEcLon)",
+    "lightTimeAndAberration": "LT+S (light-time + stellar aberration applied in JPL reference; analytical Keplerian Standish Table 1 + ELP-2000 + ΔT + IAU 1980 nutation in Cosmoborn)",
+    "timeScale": "UTC -> ΔT (Espenak & Meeus) -> JD(TT)"
+  },
+  "summary": {
+    "sampleCount": 45,
+    "epochCount": 5,
+    "bodiesPerEpoch": 9,
+    "maeArcmin": 1.54,
+    "rmseArcmin": 2.5,
+    "maxArcmin": 9.36,
+    "passThresholdArcmin": 12,
+    "pass": true
+  },
+  "checkpoints": [
+    {
+      "id": "j2000",
+      "label": "J2000.0 Epoku",
+      "epochUTC": "2000-01-01 12:00",
+      "jdUT1": 2451545,
+      "deltaTSec": 63.87,
+      "jdTT": 2451545.000739,
+      "maxArcmin": 9.36,
+      "bodies": {
+        "sun": {
+          "name": "Güneş",
+          "computed": 280.3829,
+          "reference": 280.3689,
+          "diffDeg": 0.014,
+          "diffArcmin": 0.84
+        },
+        "moon": {
+          "name": "Ay",
+          "computed": 223.3512,
+          "reference": 223.3238,
+          "diffDeg": 0.0274,
+          "diffArcmin": 1.64
+        },
+        "mercury": {
+          "name": "Merkür",
+          "computed": 271.9076,
+          "reference": 271.8893,
+          "diffDeg": 0.0183,
+          "diffArcmin": 1.1
+        },
+        "venus": {
+          "name": "Venüs",
+          "computed": 241.5792,
+          "reference": 241.5658,
+          "diffDeg": 0.0134,
+          "diffArcmin": 0.8
+        },
+        "mars": {
+          "name": "Mars",
+          "computed": 327.9766,
+          "reference": 327.9633,
+          "diffDeg": 0.0133,
+          "diffArcmin": 0.8
+        },
+        "jupiter": {
+          "name": "Jüpiter",
+          "computed": 25.3533,
+          "reference": 25.2531,
+          "diffDeg": 0.1002,
+          "diffArcmin": 6.01
+        },
+        "saturn": {
+          "name": "Satürn",
+          "computed": 40.2396,
+          "reference": 40.3956,
+          "diffDeg": 0.156,
+          "diffArcmin": 9.36
+        },
+        "uranus": {
+          "name": "Uranüs",
+          "computed": 314.8002,
+          "reference": 314.8092,
+          "diffDeg": 0.009,
+          "diffArcmin": 0.54
+        },
+        "neptune": {
+          "name": "Neptün",
+          "computed": 303.1911,
+          "reference": 303.193,
+          "diffDeg": 0.0019,
+          "diffArcmin": 0.11
+        }
+      }
+    },
+    {
+      "id": "eq2024",
+      "label": "2024 İlkbahar Ekinoksu",
+      "epochUTC": "2024-03-20 03:06",
+      "jdUT1": 2460389.6292,
+      "deltaTSec": 73.99,
+      "jdTT": 2460389.630056,
+      "maxArcmin": 4.55,
+      "bodies": {
+        "sun": {
+          "name": "Güneş",
+          "computed": 0.0091,
+          "reference": 359.9997,
+          "diffDeg": 0.0094,
+          "diffArcmin": 0.56
+        },
+        "moon": {
+          "name": "Ay",
+          "computed": 123.8468,
+          "reference": 123.8152,
+          "diffDeg": 0.0316,
+          "diffArcmin": 1.9
+        },
+        "mercury": {
+          "name": "Merkür",
+          "computed": 17.4515,
+          "reference": 17.4409,
+          "diffDeg": 0.0106,
+          "diffArcmin": 0.63
+        },
+        "venus": {
+          "name": "Venüs",
+          "computed": 340.1821,
+          "reference": 340.1713,
+          "diffDeg": 0.0108,
+          "diffArcmin": 0.65
+        },
+        "mars": {
+          "name": "Mars",
+          "computed": 327.7811,
+          "reference": 327.7734,
+          "diffDeg": 0.0077,
+          "diffArcmin": 0.46
+        },
+        "jupiter": {
+          "name": "Jüpiter",
+          "computed": 44.8399,
+          "reference": 44.8856,
+          "diffDeg": 0.0457,
+          "diffArcmin": 2.74
+        },
+        "saturn": {
+          "name": "Satürn",
+          "computed": 342.3013,
+          "reference": 342.2254,
+          "diffDeg": 0.0759,
+          "diffArcmin": 4.55
+        },
+        "uranus": {
+          "name": "Uranüs",
+          "computed": 50.2743,
+          "reference": 50.2538,
+          "diffDeg": 0.0205,
+          "diffArcmin": 1.23
+        },
+        "neptune": {
+          "name": "Neptün",
+          "computed": 357.4624,
+          "reference": 357.4603,
+          "diffDeg": 0.0021,
+          "diffArcmin": 0.13
+        }
+      }
+    },
+    {
+      "id": "ecl2024",
+      "label": "2024 Tam Güneş Tutulması",
+      "epochUTC": "2024-04-08 18:18",
+      "jdUT1": 2460409.2625,
+      "deltaTSec": 74.04,
+      "jdTT": 2460409.263357,
+      "maxArcmin": 4.65,
+      "bodies": {
+        "sun": {
+          "name": "Güneş",
+          "computed": 19.4095,
+          "reference": 19.3985,
+          "diffDeg": 0.011,
+          "diffArcmin": 0.66
+        },
+        "moon": {
+          "name": "Ay",
+          "computed": 19.3613,
+          "reference": 19.3707,
+          "diffDeg": 0.0094,
+          "diffArcmin": 0.56
+        },
+        "mercury": {
+          "name": "Merkür",
+          "computed": 24.8008,
+          "reference": 24.7991,
+          "diffDeg": 0.0017,
+          "diffArcmin": 0.1
+        },
+        "venus": {
+          "name": "Venüs",
+          "computed": 4.4545,
+          "reference": 4.4426,
+          "diffDeg": 0.0119,
+          "diffArcmin": 0.71
+        },
+        "mars": {
+          "name": "Mars",
+          "computed": 343.0592,
+          "reference": 343.0499,
+          "diffDeg": 0.0093,
+          "diffArcmin": 0.56
+        },
+        "jupiter": {
+          "name": "Jüpiter",
+          "computed": 49.0045,
+          "reference": 49.0453,
+          "diffDeg": 0.0408,
+          "diffArcmin": 2.45
+        },
+        "saturn": {
+          "name": "Satürn",
+          "computed": 344.5325,
+          "reference": 344.455,
+          "diffDeg": 0.0775,
+          "diffArcmin": 4.65
+        },
+        "uranus": {
+          "name": "Uranüs",
+          "computed": 51.1929,
+          "reference": 51.171,
+          "diffDeg": 0.0219,
+          "diffArcmin": 1.31
+        },
+        "neptune": {
+          "name": "Neptün",
+          "computed": 358.192,
+          "reference": 358.1901,
+          "diffDeg": 0.0019,
+          "diffArcmin": 0.11
+        }
+      }
+    },
+    {
+      "id": "gc2020",
+      "label": "2020 Büyük Kavuşum (♃–♄)",
+      "epochUTC": "2020-12-21 18:20",
+      "jdUT1": 2459205.2639,
+      "deltaTSec": 72.13,
+      "jdTT": 2459205.264735,
+      "maxArcmin": 3.17,
+      "bodies": {
+        "sun": {
+          "name": "Güneş",
+          "computed": 270.363,
+          "reference": 270.352,
+          "diffDeg": 0.011,
+          "diffArcmin": 0.66
+        },
+        "moon": {
+          "name": "Ay",
+          "computed": 357.892,
+          "reference": 357.8752,
+          "diffDeg": 0.0168,
+          "diffArcmin": 1.01
+        },
+        "mercury": {
+          "name": "Merkür",
+          "computed": 271.2856,
+          "reference": 271.2691,
+          "diffDeg": 0.0165,
+          "diffArcmin": 0.99
+        },
+        "venus": {
+          "name": "Venüs",
+          "computed": 247.6146,
+          "reference": 247.6019,
+          "diffDeg": 0.0127,
+          "diffArcmin": 0.76
+        },
+        "mars": {
+          "name": "Mars",
+          "computed": 23.2276,
+          "reference": 23.212,
+          "diffDeg": 0.0156,
+          "diffArcmin": 0.93
+        },
+        "jupiter": {
+          "name": "Jüpiter",
+          "computed": 300.4911,
+          "reference": 300.486,
+          "diffDeg": 0.0051,
+          "diffArcmin": 0.31
+        },
+        "saturn": {
+          "name": "Satürn",
+          "computed": 300.5388,
+          "reference": 300.486,
+          "diffDeg": 0.0528,
+          "diffArcmin": 3.17
+        },
+        "uranus": {
+          "name": "Uranüs",
+          "computed": 36.9926,
+          "reference": 36.9592,
+          "diffDeg": 0.0334,
+          "diffArcmin": 2
+        },
+        "neptune": {
+          "name": "Neptün",
+          "computed": 348.329,
+          "reference": 348.3116,
+          "diffDeg": 0.0174,
+          "diffArcmin": 1.04
+        }
+      }
+    },
+    {
+      "id": "apollo11",
+      "label": "1969 Apollo 11 Ay İnişi",
+      "epochUTC": "1969-07-20 20:17",
+      "jdUT1": 2440423.3451,
+      "deltaTSec": 39.74,
+      "jdTT": 2440423.34556,
+      "maxArcmin": 7.89,
+      "bodies": {
+        "sun": {
+          "name": "Güneş",
+          "computed": 117.9187,
+          "reference": 117.9107,
+          "diffDeg": 0.008,
+          "diffArcmin": 0.48
+        },
+        "moon": {
+          "name": "Ay",
+          "computed": 187.8948,
+          "reference": 187.8738,
+          "diffDeg": 0.021,
+          "diffArcmin": 1.26
+        },
+        "mercury": {
+          "name": "Merkür",
+          "computed": 115.8589,
+          "reference": 115.8429,
+          "diffDeg": 0.016,
+          "diffArcmin": 0.96
+        },
+        "venus": {
+          "name": "Venüs",
+          "computed": 75.0449,
+          "reference": 75.0374,
+          "diffDeg": 0.0075,
+          "diffArcmin": 0.45
+        },
+        "mars": {
+          "name": "Mars",
+          "computed": 242.7807,
+          "reference": 242.7733,
+          "diffDeg": 0.0074,
+          "diffArcmin": 0.44
+        },
+        "jupiter": {
+          "name": "Jüpiter",
+          "computed": 180.7596,
+          "reference": 180.7462,
+          "diffDeg": 0.0134,
+          "diffArcmin": 0.8
+        },
+        "saturn": {
+          "name": "Satürn",
+          "computed": 38.2295,
+          "reference": 38.098,
+          "diffDeg": 0.1315,
+          "diffArcmin": 7.89
+        },
+        "uranus": {
+          "name": "Uranüs",
+          "computed": 180.7031,
+          "reference": 180.69,
+          "diffDeg": 0.0131,
+          "diffArcmin": 0.78
+        },
+        "neptune": {
+          "name": "Neptün",
+          "computed": 236.0241,
+          "reference": 236.0229,
+          "diffDeg": 0.0012,
+          "diffArcmin": 0.07
+        }
+      }
+    }
+  ]
+}

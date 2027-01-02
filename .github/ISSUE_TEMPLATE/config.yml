@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private)
+    url: https://github.com/korkusuz103pro-svg/cosmoborn/security/advisories/new
+    about: Please report security issues privately rather than in public issues.
+  - name: Official Showcase & Support
+    url: https://cosmoborn.cosmoborn-tr.workers.dev/#geribildirim
+    about: Submit encrypted feedback or reach supportcosmoborn@gmail.com.
