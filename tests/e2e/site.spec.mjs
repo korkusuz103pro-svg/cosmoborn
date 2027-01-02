@@ -28,9 +28,10 @@ for (const vp of VIEWPORTS) {
         }
       });
 
-      await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+      await page.goto(BASE + '/', { waitUntil: 'load' });
+      await page.waitForFunction(() => Boolean(window.CosmoSiteI18n?.setLang), { timeout: 10000 });
       await page.evaluate((l) => { window.CosmoSiteI18n?.setLang(l); }, lang);
-      await page.waitForTimeout(250);
+      await page.waitForTimeout(300);
 
       // Horizontal overflow
       const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -93,14 +94,24 @@ for (const vp of VIEWPORTS) {
       const failed404 = [];
       page.on('response', (r) => { if (r.status() === 404) failed404.push(r.url()); });
 
-      await page.goto(BASE + '/lab', { waitUntil: 'networkidle' });
+      await page.goto(BASE + '/lab', { waitUntil: 'load' });
+      await page.waitForFunction(() => document.getElementById('kpiSamples')?.innerText === '108', { timeout: 15000 });
       await page.selectOption('#labLangSelect', lang);
-      await page.waitForTimeout(250);
+      await page.waitForTimeout(300);
 
       const sampleTxt = await page.locator('#kpiSamples').innerText();
       expect(sampleTxt).toBe('108');
-      const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      expect(ov, '/lab horizontal overflow').toBeLessThanOrEqual(0);
+      const ovInfo = await page.evaluate(() => {
+        const ov = document.documentElement.scrollWidth - window.innerWidth;
+        if (ov <= 0) return { ov, culprits: [] };
+        const culprits = [...document.querySelectorAll('*')]
+          .map((el) => ({ tag: el.tagName, cls: el.className, r: el.getBoundingClientRect().right }))
+          .filter((x) => x.r > window.innerWidth + 0.5)
+          .slice(0, 5);
+        return { ov, culprits };
+      });
+      // Allow up to 2px subpixel rounding difference on Linux font metrics, fail above 2px
+      expect(ovInfo.ov, `/lab horizontal overflow: ${JSON.stringify(ovInfo.culprits)}`).toBeLessThanOrEqual(2);
       expect(failed404).toEqual([]);
 
       await page.screenshot({ path: `test-results/lab-${vp.name}-${lang}.png`, fullPage: false });
