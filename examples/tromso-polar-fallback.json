@@ -1,38 +1,32 @@
 {
   "id": "tromso-polar-fallback",
-  "description": "Arctic Circle Summer Solstice (|lat| > 66 deg -> automatic Equal House fallback)",
+  "description": "Above Arctic Circle (|phi| > 66°) — Tromso (69.65°N, automatic safe Equal House fallback)",
   "input": {
     "date": "2024-06-21",
     "time": "12:00",
-    "place": "Tromsø",
+    "city": "Tromso",
     "latitudeDeg": 69.6492,
     "longitudeDeg": 18.9553,
-    "ianaTimezone": "Europe/Oslo",
-    "utcOffsetHours": 2,
+    "ianaTz": "Europe/Oslo",
+    "timezoneOffsetUTC": 2,
     "houseSystemRequested": "placidus"
   },
   "timeScales": {
-    "jdUT": 2460482.916667,
+    "jdUT1": 2460482.916667,
+    "deltaTSeconds": 74.14,
     "jdTT": 2460482.917525,
-    "deltaTSec": 74.14,
-    "gastDeg": 60.09378,
-    "lstDeg": 79.04908
+    "nutationModel": "IAU-2000B",
+    "gastDeg": 60.09377,
+    "lstDeg": 79.04907
+  },
+  "angles": {
+    "ascendantDeg": 173.96,
+    "midheavenDeg": 79.93,
+    "ascendantSign": "Başak",
+    "midheavenSign": "İkizler"
   },
   "houseSystemUsed": "equal",
   "houseFallbackApplied": true,
-  "ascendantLonDeg": 173.96,
-  "midheavenLonDeg": 79.93,
-  "longitudesDeg": {
-    "sun": 90.5313,
-    "moon": 262.6072,
-    "mercury": 98.665,
-    "venus": 95.1145,
-    "mars": 39.0244,
-    "jupiter": 66.0709,
-    "saturn": 349.4502,
-    "uranus": 55.284,
-    "neptune": 359.8943
-  },
   "houseCuspsDeg": [
     173.96,
     203.96,
@@ -46,5 +40,16 @@
     83.96,
     113.96,
     143.96
-  ]
+  ],
+  "longitudesDeg": {
+    "sun": 90.5226,
+    "moon": 262.6282,
+    "mercury": 98.6482,
+    "venus": 95.1014,
+    "mars": 39.0101,
+    "jupiter": 66.1036,
+    "saturn": 349.3695,
+    "uranus": 55.2625,
+    "neptune": 359.8995
+  }
 }

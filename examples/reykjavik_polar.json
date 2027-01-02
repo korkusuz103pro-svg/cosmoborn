@@ -1,0 +1,55 @@
+{
+  "id": "reykjavik_polar",
+  "description": "High-latitude northern solstice — Reykjavik (64.15°N, UTC+0, Placidus near polar circle)",
+  "input": {
+    "date": "2024-06-21",
+    "time": "12:00",
+    "city": "Reykjavik",
+    "latitudeDeg": 64.1466,
+    "longitudeDeg": -21.9426,
+    "ianaTz": "Atlantic/Reykjavik",
+    "timezoneOffsetUTC": 0,
+    "houseSystemRequested": "placidus"
+  },
+  "timeScales": {
+    "jdUT1": 2460483,
+    "deltaTSeconds": 74.14,
+    "jdTT": 2460483.000858,
+    "nutationModel": "IAU-2000B",
+    "gastDeg": 90.17591,
+    "lstDeg": 68.23331
+  },
+  "angles": {
+    "ascendantDeg": 167.5,
+    "midheavenDeg": 69.88,
+    "ascendantSign": "Başak",
+    "midheavenSign": "İkizler"
+  },
+  "houseSystemUsed": "placidus",
+  "houseFallbackApplied": false,
+  "houseCuspsDeg": [
+    167.5,
+    185.8,
+    212.16,
+    249.88,
+    258.98,
+    266.44,
+    347.5,
+    5.8,
+    32.16,
+    69.88,
+    78.98,
+    86.44
+  ],
+  "longitudesDeg": {
+    "sun": 90.6021,
+    "moon": 263.7443,
+    "mercury": 98.8228,
+    "venus": 95.2038,
+    "mars": 39.071,
+    "jupiter": 66.1222,
+    "saturn": 349.3706,
+    "uranus": 55.2666,
+    "neptune": 359.9
+  }
+}

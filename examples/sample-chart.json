@@ -1,38 +1,32 @@
 {
-  "id": "istanbul-j2000-placidus",
-  "description": "J2000.0 Northern Mid-Latitude Reference (pre-2016 Turkey winter UTC+2)",
+  "id": "istanbul_j2000",
+  "description": "Default sample anonymous reference epoch — Istanbul J2000.0 (UTC+2, Placidus)",
   "input": {
     "date": "2000-01-01",
     "time": "12:00",
-    "place": "İstanbul",
+    "city": "Istanbul",
     "latitudeDeg": 41.0082,
     "longitudeDeg": 28.9784,
-    "ianaTimezone": "Europe/Istanbul",
-    "utcOffsetHours": 2,
+    "ianaTz": "Europe/Istanbul",
+    "timezoneOffsetUTC": 2,
     "houseSystemRequested": "placidus"
   },
   "timeScales": {
-    "jdUT": 2451544.916667,
+    "jdUT1": 2451544.916667,
+    "deltaTSeconds": 63.87,
     "jdTT": 2451544.917406,
-    "deltaTSec": 63.87,
+    "nutationModel": "IAU-2000B",
     "gastDeg": 250.37493,
     "lstDeg": 279.35333
   },
+  "angles": {
+    "ascendantDeg": 16.2,
+    "midheavenDeg": 278.59,
+    "ascendantSign": "Koç",
+    "midheavenSign": "Oğlak"
+  },
   "houseSystemUsed": "placidus",
   "houseFallbackApplied": false,
-  "ascendantLonDeg": 16.2,
-  "midheavenLonDeg": 278.59,
-  "longitudesDeg": {
-    "sun": 280.298,
-    "moon": 222.3484,
-    "mercury": 271.7779,
-    "venus": 241.4785,
-    "mars": 327.912,
-    "jupiter": 25.3499,
-    "saturn": 40.2412,
-    "uranus": 314.796,
-    "neptune": 303.1882
-  },
   "houseCuspsDeg": [
     16.2,
     52.55,
@@ -46,5 +40,16 @@
     278.59,
     311.87,
     341.79
-  ]
+  ],
+  "longitudesDeg": {
+    "sun": 280.2839,
+    "moon": 222.3213,
+    "mercury": 271.7595,
+    "venus": 241.4648,
+    "mars": 327.8988,
+    "jupiter": 25.2498,
+    "saturn": 40.3975,
+    "uranus": 314.8049,
+    "neptune": 303.1903
+  }
 }

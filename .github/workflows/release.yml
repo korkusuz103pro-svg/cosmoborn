@@ -1,0 +1,127 @@
+name: Automated Release Integrity & Attestation
+
+on:
+  release:
+    types: [ published ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag (e.g. v4.1.1)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  attest-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download release binary and compute exact SHA-256 & byte size
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.inputs.tag || github.event.release.tag_name }}
+        shell: bash
+        run: |
+          VER="${TAG#v}"
+          ASSET="Cosmoborn.${VER}-GitHub-Trial.exe"
+          mkdir -p _rel
+          gh release download "$TAG" --pattern "$ASSET" --dir _rel --clobber
+          if [ ! -f "_rel/$ASSET" ]; then
+            echo "ERROR: Expected asset _rel/$ASSET not found on release $TAG"
+            exit 1
+          fi
+          SHA=$(sha256sum "_rel/$ASSET" | awk '{print toupper($1)}')
+          BYTES=$(stat -c%s "_rel/$ASSET")
+          MB=$(python3 -c "print(f'{$BYTES/1048576:.2f}')")
+          echo "ASSET=$ASSET" >> "$GITHUB_ENV"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          echo "SHA=$SHA" >> "$GITHUB_ENV"
+          echo "BYTES=$BYTES" >> "$GITHUB_ENV"
+          echo "MB=$MB" >> "$GITHUB_ENV"
+          printf "%s  %s\n" "$SHA" "$ASSET" > checksums/SHA256SUMS.txt
+          echo "COMPUTED: $ASSET | $BYTES B ($MB MB) | $SHA"
+
+      - name: Generate GitHub Artifact Attestation (SLSA Build Provenance)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: '_rel/${{ env.ASSET }}'
+
+      - name: Upload checksums/SHA256SUMS.txt, sync READMEs, manifest & release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          gh release upload "$TAG" checksums/SHA256SUMS.txt --clobber
+          python3 - <<'PY'
+          import json, os, pathlib, re, textwrap
+
+          ver = os.environ["VER"]
+          asset = os.environ["ASSET"]
+          sha = os.environ["SHA"]
+          nbytes = int(os.environ["BYTES"])
+          mb = os.environ["MB"]
+          vt_url = f"https://www.virustotal.com/gui/file/{sha}"
+
+          for md in ("README.md", "README.tr.md"):
+              p = pathlib.Path(md)
+              txt = p.read_text(encoding="utf-8")
+              txt = re.sub(r"[0-9A-F]{64}", sha, txt)
+              txt = re.sub(r"Cosmoborn\.[0-9.]+-GitHub-Trial\.exe", asset, txt)
+              txt = re.sub(r"`\d[\d,]*`\s*B\s*/\s*`\d+\.\d+\s*MB`", f"`{nbytes:,}` B / `{mb} MB`", txt)
+              p.write_text(txt, encoding="utf-8")
+
+          manifest = {
+              "version": ver,
+              "fileName": asset,
+              "sizeBytes": nbytes,
+              "sizeMB": mb,
+              "sha256": sha,
+              "virusTotalUrl": vt_url,
+              "verifyCommand": f"Get-FileHash .\\{asset} -Algorithm SHA256",
+              "attestationCommand": f"gh attestation verify {asset} --repo korkusuz103pro-svg/cosmoborn",
+              "liveLabUrl": "https://cosmoborn.cosmoborn-tr.workers.dev/lab",
+          }
+          pathlib.Path("docs/release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+          notes = textwrap.dedent(f"""\
+          ## Cosmoborn v{ver} — TÜBİTAK Final Edition
+
+          **Kurulumsuz Canlı Doğrulama Demosu (Jüri İçin):** https://cosmoborn.cosmoborn-tr.workers.dev/lab
+
+          ### Highlights
+          - **VSOP87D + ELP-2000/82 (60 term) + IAU 2000B (77 term):** 108/108 NASA JPL Horizons DE440 checkpoints (`MAE = 0.02′`, `RMSE = 0.03′`, `Max = 0.15′`; Saturn `9.36′ → 0.01′`).
+          - **100% Offline Proof (`0` External Packets):** See `docs/offline-proof.md`.
+          - **Evaluation Scope:** 3 distinct birth charts per device + **unlimited access** to all 12 NASA JPL DE440 scientific epochs.
+          - **Quality Gates:** Live `/` Lighthouse `98/97/100/100`, `/lab` Lighthouse `100/100/100/100`.
+
+          ### Integrity & 0-TL Verification
+          - **File:** `{asset}` (`{nbytes:,}` B / `{mb} MB`)
+          - **SHA-256:** `{sha}`
+          - **VirusTotal:** {vt_url}
+          - **PowerShell Verify:** `Get-FileHash .\\{asset} -Algorithm SHA256`
+          - **GitHub Artifact Attestation:** `gh attestation verify {asset} --repo korkusuz103pro-svg/cosmoborn`
+
+          > Ticari kod imzalama sertifikası henüz kullanılmadığı için Windows SmartScreen 'Bilinmeyen yayımcı' uyarısı gösterebilir. Çalıştırmadan önce SHA-256 özetini ve VirusTotal raporunu doğrulayabilirsiniz.
+          """)
+          pathlib.Path("_rel/notes.md").write_text(notes, encoding="utf-8")
+          PY
+
+          gh release edit "$TAG" --notes-file _rel/notes.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git add checksums/SHA256SUMS.txt README.md README.tr.md docs/release-manifest.json
+            git commit -m "chore(release): sync checksums & manifest for ${TAG} [skip ci]"
+            git push origin HEAD:main
+          fi

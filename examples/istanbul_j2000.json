@@ -1,0 +1,55 @@
+{
+  "id": "istanbul_j2000",
+  "description": "J2000.0 anonymous reference epoch — Istanbul (pre-2016 winter standard time UTC+2, Placidus)",
+  "input": {
+    "date": "2000-01-01",
+    "time": "12:00",
+    "city": "Istanbul",
+    "latitudeDeg": 41.0082,
+    "longitudeDeg": 28.9784,
+    "ianaTz": "Europe/Istanbul",
+    "timezoneOffsetUTC": 2,
+    "houseSystemRequested": "placidus"
+  },
+  "timeScales": {
+    "jdUT1": 2451544.916667,
+    "deltaTSeconds": 63.87,
+    "jdTT": 2451544.917406,
+    "nutationModel": "IAU-2000B",
+    "gastDeg": 250.37493,
+    "lstDeg": 279.35333
+  },
+  "angles": {
+    "ascendantDeg": 16.2,
+    "midheavenDeg": 278.59,
+    "ascendantSign": "Koç",
+    "midheavenSign": "Oğlak"
+  },
+  "houseSystemUsed": "placidus",
+  "houseFallbackApplied": false,
+  "houseCuspsDeg": [
+    16.2,
+    52.55,
+    77.56,
+    98.59,
+    131.87,
+    161.79,
+    196.2,
+    232.55,
+    257.56,
+    278.59,
+    311.87,
+    341.79
+  ],
+  "longitudesDeg": {
+    "sun": 280.2839,
+    "moon": 222.3213,
+    "mercury": 271.7595,
+    "venus": 241.4648,
+    "mars": 327.8988,
+    "jupiter": 25.2498,
+    "saturn": 40.3975,
+    "uranus": 314.8049,
+    "neptune": 303.1903
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "sydney_southern",
+  "description": "Southern hemisphere summer DST — Sydney (-33.87°S, UTC+11, Placidus)",
+  "input": {
+    "date": "2024-01-15",
+    "time": "11:00",
+    "city": "Sydney",
+    "latitudeDeg": -33.8688,
+    "longitudeDeg": 151.2093,
+    "ianaTz": "Australia/Sydney",
+    "timezoneOffsetUTC": 11,
+    "houseSystemRequested": "placidus"
+  },
+  "timeScales": {
+    "jdUT1": 2460324.5,
+    "deltaTSeconds": 73.9,
+    "jdTT": 2460324.500855,
+    "nutationModel": "IAU-2000B",
+    "gastDeg": 113.95053,
+    "lstDeg": 265.15983
+  },
+  "angles": {
+    "ascendantDeg": 355.91,
+    "midheavenDeg": 265.56,
+    "ascendantSign": "Balık",
+    "midheavenSign": "Yay"
+  },
+  "houseSystemUsed": "placidus",
+  "houseFallbackApplied": false,
+  "houseCuspsDeg": [
+    355.91,
+    23.12,
+    53.35,
+    85.56,
+    108.4,
+    135.59,
+    175.91,
+    203.12,
+    233.35,
+    265.56,
+    288.4,
+    315.59
+  ],
+  "longitudesDeg": {
+    "sun": 294.3094,
+    "moon": 342.5972,
+    "mercury": 270.9704,
+    "venus": 259.7192,
+    "mars": 277.7612,
+    "jupiter": 35.9625,
+    "saturn": 334.5859,
+    "uranus": 49.1537,
+    "neptune": 355.3326
+  }
+}
