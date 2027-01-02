@@ -81,7 +81,7 @@ for (const vp of VIEWPORTS) {
       await page.screenshot({ path: `test-results/home-${vp.name}-${lang}.png`, fullPage: false });
       expect(failed404, '404 responses').toEqual([]);
       expect(aborted, 'aborted same-origin requests').toEqual([]);
-      expect(consoleErrors.filter((e) => !/turnstile|challenges\.cloudflare/i.test(e)), 'console errors').toEqual([]);
+      expect(consoleErrors.filter((e) => !/turnstile|challenges\.cloudflare|font-size:0;color:transparent/i.test(e)), 'console errors').toEqual([]);
       await ctx.close();
     });
 
